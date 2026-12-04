@@ -1,3 +1,4 @@
 #!/bin/bash
 
-ps -ef | grep ssh | grep -v grep
+ps -ef | grep -v grep | awk '$8 ~ /ssh/'
+ps -ef | grep -v grep | awk '$8 ~ /ssh/ {print $2}'
